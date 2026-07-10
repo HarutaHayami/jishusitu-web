@@ -851,3 +851,33 @@ body {
         grid-template-columns: 1fr !important;
     }
 }
+
+/* ==========================================
+   💻 パソコンで見るときのフォントサイズ
+   ========================================== */
+@media (min-width: 801px) {
+    .hero-sub {
+        font-size: 1.2rem !important;   /* ─ 東進衛星予備校 ─ */
+    }
+    .hero-title {
+        font-size: 3.5rem !important;   /* 八王子オクトーレ校 */
+    }
+    .hero-catch {
+        font-size: 1.5rem !important;   /* 志望校合格へ、一緒に… */
+    }
+}
+
+/* ==========================================
+   📱 スマホで見るときのフォントサイズ
+   ========================================== */
+@media (max-width: 800px) {
+    .hero-sub {
+        font-size: 1.0rem !important;   /* ─ 東進衛星予備校 ─ */
+    }
+    .hero-title {
+        font-size: 2.2rem !important;   /* 八王子オクトーレ校 */
+    }
+    .hero-catch {
+        font-size: 1.1rem !important;   /* 志望校合格へ、一緒に… */
+    }
+}
