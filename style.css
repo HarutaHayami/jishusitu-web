@@ -1,0 +1,839 @@
+/* 全体設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+}
+
+body {
+    color: #333;
+    background-color: #faf9f6;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* レイアウト用共通グリッド */
+/* 施設カードの並び方調整 */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 👈 3つでも4つでも画面幅に合わせて自動で綺麗に並ぶ設定 */
+    gap: 30px; /* カード同士のすき間 */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* セクション共通 */
+.section { padding: 80px 0; }
+.bg-light { background-color: #f4f3ee; }
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #114e3a;
+    margin-bottom: 20px;
+    position: relative;
+}
+.section-title::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: #f8d446;
+    margin: 10px auto 0;
+}
+.section-lead-text {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #114e3a;
+    margin-bottom: 5px;
+}
+.section-sub-text { text-align: center; font-size: 1rem; color: #555; }
+
+/* 1. ヒーローセクション */
+.hero {
+    background: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1920') no-repeat center center/cover;
+    height: 70vh;
+    min-height: 550px;
+}
+.hero-overlay {
+    background-color: rgba(11, 51, 38, 0.88);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+}
+.hero-sub {
+    font-size: 1.6rem;
+    color: #fad84edb;
+    font-weight: bold;
+    letter-spacing: 0.2em;
+    margin-bottom: 20px;
+}
+.hero-title { font-size: 4.5rem; font-weight: 700; margin-bottom: 25px; letter-spacing: 0.05em; }
+.hero-catch { font-size: 1.8rem; font-weight: 500; margin-bottom: 45px; opacity: 0.95; }
+.hero-address {
+    border: 2px solid #dbcc8fdb;
+    padding: 14px 40px;
+    border-radius: 50px;
+    display: inline-block;
+    font-size: 1.15rem;
+    color: #ffd83b;
+    font-weight: bold;
+    background-color: rgba(0,0,0,0.2);
+}
+
+/* 2. 講師紹介カード設定（横並び一行表示へ修正） */
+.toggle-checkbox { display: none; }
+.instructor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+.instructor-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    overflow: hidden;
+    border-top: 4px solid #114e3a;
+}
+.hidden-card { display: none; }
+.toggle-checkbox:checked ~ .instructor-grid .hidden-card { display: block; }
+
+.ins-header {
+    background: #fdfdfb;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #eee;
+}
+.ins-name { font-size: 1.1rem; font-weight: bold; color: #114e3a; }
+.ins-univ { font-size: 0.85rem; color: #c49a31; font-weight: 600; }
+
+/* ラベルと回答が改行されず一行で綺麗に収まるように設定 */
+.ins-body { padding: 15px; font-size: 0.88rem; line-height: 1.6; }
+.ins-body p { 
+    margin-bottom: 8px; 
+    color: #555; 
+    display: flex; 
+    align-items: flex-start;
+    flex-wrap: nowrap; /* 強制的に一行表示 */
+}
+.ins-body p:last-child { margin-bottom: 0; }
+.ins-body strong { 
+    color: #114e3a; 
+    font-weight: bold; 
+    flex-shrink: 0; /* ラベル名が縮まないように固定 */
+    display: inline-block;
+}
+
+/* もっと見るボタン文字切り替え */
+.more-btn-container { text-align: center; margin-top: 30px; }
+.more-btn {
+    display: inline-block;
+    background: #114e3a;
+    color: #fff;
+    padding: 12px 40px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+}
+.more-btn::before { content: "もっと見る"; }
+.more-btn:hover { background: #0b3326; transform: translateY(-2px); }
+
+.toggle-checkbox:checked ~ .more-btn-container .more-btn { background: #888; }
+.toggle-checkbox:checked ~ .more-btn-container .more-btn::before { content: "閉じる"; }
+
+/* 3. 大学実績 */
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+}
+.result-item {
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    border: 1px solid #eee;
+}
+.uni-name { font-weight: bold; display: block; font-size: 0.95rem; margin-bottom: 4px; }
+.tag-pub, .tag-pri { font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+.tag-pub { background: #e6f4ea; color: #137333; }
+.tag-pri { background: #fce8e6; color: #c5221f; }
+.uni-count { font-size: 1.4rem; font-weight: bold; color: #114e3a; white-space: nowrap; }
+
+/* 4. 高校名バッジ */
+.school-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 950px;
+    margin: 0 auto;
+}
+.school-tags span {
+    background: #fff;
+    color: #114e3a;
+    border: 1px solid #114e3a;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* 5. 校舎施設 */
+.card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+/* 5. 校舎施設（ここを少しアップデート） */
+.card { 
+    background: #fff; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+}
+.card-img { 
+    height: 240px; /* 👈 200pxから少し高くして、中のブースが見えやすくなるよう調整 */
+    width: 100%; 
+    border-bottom: 1px solid #eee; /* 写真と下の白地との間にうっすら境界線をプラス */
+}
+.card-body { padding: 25px; }
+.card-body h3 { color: #114e3a; margin-bottom: 12px; font-size: 1.3rem; }
+.card-body p { font-size: 0.95rem; color: #666; }
+
+/* 6. フッター */
+.footer { background-color: #0b3326; color: rgba(255,255,255,0.8); padding: 60px 0 20px; font-size: 0.95rem; }
+.footer-flex {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 40px;
+}
+.footer-sub { color: #ffd83b; font-size: 0.9rem; margin-bottom: 5px; }
+.footer-logo { color: #fff; font-size: 1.8rem; }
+.footer-right p { margin-bottom: 10px; }
+.footer-copy { text-align: center; padding-top: 20px; font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.6rem; }
+    .hero-catch { font-size: 1.2rem; }
+    .footer-flex { flex-direction: column; gap: 20px; }
+    .ins-body p { flex-wrap: wrap; } /* スマホ幅などの極端に狭い画面では崩れないよう回り込ませます */
+}
+
+/* 講師比率エリアの設定 */
+.ratio-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 800px;
+    margin: 0 auto 40px; /* 下のカード群との間隔 */
+}
+
+.ratio-box {
+    flex: 1;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    border: 1px solid #eee;
+}
+
+.ratio-label {
+    display: block;
+    font-weight: bold;
+    color: #114e3a;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.ratio-bar {
+    display: flex;
+    height: 35px;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #fff;
+    line-height: 35px;
+    text-align: center;
+}
+
+.ratio-segment {
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+/* カラーパレット調整 */
+.ratio-bunkei { background-color: #c49a31; } /* 既存の金色 */
+.ratio-rikei { background-color: #114e3a; }  /* 既存の深緑 */
+
+.ratio-male { background-color: #4d6edb; }   /* 落ち着いた青 */
+.ratio-female { background-color: #dc6b6b; } /* 落ち着いたローズ */
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+    .ratio-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 0 10px;
+    }
+    .ratio-bar {
+        font-size: 0.8rem;
+    }
+}
+
+.footer-logo a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.2s;
+    font-size: 1.1rem;
+}
+.footer-logo a:hover {
+    color: #ffd83b;
+    text-decoration: underline;
+}
+
+/* 新しい画像タグ用の調整（受講室・自習室・面談室のすべてに適用されます） */
+.card-img-new {
+    width: 100%;
+    height: 240px;          /* 👈 ここで3枚とも高さを240pxに統一しています */
+    object-fit: cover;      /* 横に引き伸ばされず、綺麗に枠に収まる設定 */
+    display: block;
+    border-bottom: 1px solid #eee;
+
+    /* 面談室の写真も一緒に白飛びを抑えてクッキリさせます */
+    filter: contrast(1.15) brightness(0.9); 
+    mix-blend-mode: multiply;
+}
+
+/* 自習室カード（チケット）キャンペーンセクション */
+.campaign-card-section {
+    background-color: #fbf9f4; /* 少し温かみのある白 */
+    padding: 80px 0;
+    text-align: left;
+    border-bottom: 2px dashed #114e3a;
+}
+
+/* チケットと案内を横に並べる囲み */
+.card-ticket-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* === チケット（画像デザイン）部分 === */
+.card-ticket-design {
+    position: relative;
+    background: linear-gradient(135deg, #1d6e4d 0%, #114e3a 100%); /* 深い緑のグラデーション */
+    border-radius: 12px;
+    padding: 40px;
+    color: #fff;
+    aspect-ratio: 1.6 / 1; /* 横長のカード比率 */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* チケットの和柄の装飾 */
+.ticket-decor {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+}
+
+/* 左上の金の装飾 */
+.ticket-decor-tl {
+    top: 0;
+    left: 0;
+    transform: translate(-30px, -30px);
+    background-image: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 40%, rgba(230,190,70,0.8) 50%, rgba(255,255,255,0) 60%, rgba(255,255,255,0) 100%);
+    /* ※ここでは簡易的なグラデーションですが、元の画像の金のラインを再現するには画像を使用するのが理想的です。 */
+}
+
+/* 右下の紺と金の装飾 */
+.ticket-decor-br {
+    bottom: 0;
+    right: 0;
+    transform: translate(40px, 40px) rotate(-15deg);
+    background-image: linear-gradient(135deg, #0d3b66 0%, #0a2f51 50%, #e6be46 50%, #e6be46 60%, #0a2f51 60%, #0a2f51 100%);
+}
+
+/* ロゴグループ */
+.ticket-header {
+    display: flex;
+    justify-content: flex-end; /* 右上に配置 */
+    margin-bottom: 30px;
+}
+
+.toshin-logo-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toshin-name-group {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.toshin-satellite { font-size: 1rem; }
+.toshin-school { font-size: 1.1rem; font-weight: bold; }
+
+/* タイトル（中央） */
+.ticket-body {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.ticket-title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #fff;
+    margin: 0;
+}
+
+.ticket-sub {
+    color: #e6be46; /* 金色 */
+    margin-top: 5px;
+}
+
+/* 下部情報 */
+.ticket-footer {
+    display: flex;
+    justify-content: flex-start; /* 左下に配置 */
+}
+
+.ticket-info-box {
+    text-align: left;
+}
+
+.ticket-info-text {
+    font-size: 1.2rem;
+    color: #fff;
+    margin: 0 0 5px 0;
+}
+
+.ticket-highlight {
+    color: #ffd83b;
+    font-weight: bold;
+}
+
+.ticket-note { font-size: 1rem; color: #fbfbfb; }
+
+/* === 利用時間の案内部分（右側） === */
+.ticket-details-box {
+    text-align: center;
+}
+
+.campaign-badge { ... } /* 以前のCSSをそのまま使用 */
+.campaign-guide-title { font-size: 1.8rem; color: #114e3a; margin-bottom: 15px; }
+.campaign-guide-lead { font-size: 1rem; color: #333; margin-bottom: 25px; }
+.campaign-time-subbox { background: #faf9f6; border: 2px solid #114e3a; border-radius: 12px; padding: 20px; }
+
+/* スマホ対応 */
+@media (max-width: 900px) {
+    .card-ticket-wrapper { grid-template-columns: 1fr; gap: 30px; }
+    .card-ticket-design { padding: 30px; }
+    .ticket-title { font-size: 2.2rem; }
+}
+.campaign-badge {
+    display: inline-block;
+    background-color: #ffd83b;
+    color: #114e3a;
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 15px;
+    letter-spacing: 0.05em;
+}
+
+.campaign-main-title {
+    font-size: 2.2rem;
+    color: #114e3a;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.campaign-lead {
+    font-size: 1.15rem;
+    color: #333;
+    font-weight: bold;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    padding: 0 15px;
+    line-height: 1.5;
+}
+
+/* 時間表示ボックス */
+.campaign-time-box {
+    max-width: 480px;
+    margin: 0 auto 20px;
+    background: #faf9f6;
+    border: 2px solid #114e3a;
+    border-radius: 12px;
+    padding: 25px 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.time-box-title {
+    display: inline-block;
+    font-weight: bold;
+    color: #114e3a;
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+}
+
+.campaign-time-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.campaign-time-table th, 
+.campaign-time-table td {
+    padding: 10px;
+    font-size: 1.1rem;
+}
+
+.campaign-time-table th {
+    font-weight: bold;
+    color: #114e3a;
+    text-align: left;
+    width: 40%;
+    border-right: 2px solid #eee;
+}
+
+.campaign-time-table td {
+    font-weight: 600;
+    color: #333;
+    text-align: right;
+}
+
+.campaign-time-table tr:not(:last-child) {
+    border-bottom: 1px solid #eee;
+}
+
+.campaign-note {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+    .campaign-section { padding: 45px 0; }
+    .campaign-main-title { font-size: 1.65rem; }
+    .campaign-lead { font-size: 1rem; }
+    .campaign-time-box { margin: 0 15px 20px; padding: 20px 15px; }
+    .campaign-time-table th, .campaign-time-table td { font-size: 0.95rem; padding: 8px; }
+}
+
+/* 友達と来校キャンペーン用のデザイン */
+.friend-guide-container {
+    max-width: 600px;
+    margin: 40px auto 25px;
+    padding: 0 15px;
+    text-align: center;
+}
+
+.friend-badge {
+    display: inline-block;
+    color: #114e3a;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border-bottom: 2px solid #114e3a;
+    margin-bottom: 10px;
+    padding-bottom: 2px;
+}
+
+.friend-guide-title {
+    font-size: 1.4rem;
+    color: #114e3a;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.friend-guide-lead {
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.friend-guide-lead strong {
+    color: #d9534f; /* 友達と一緒という重要部分を少し強調 */
+    background: linear-gradient(transparent 60%, #fff3b3 60%); /* マーカー風 */
+}
+
+/* 安心ポイントの箇条書き */
+.friend-points {
+    background: #fbfbfb;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+}
+
+.point-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.point-item:not(:last-child) {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #eee;
+}
+
+.point-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.point-item p {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.point-item p strong {
+    color: #114e3a;
+}
+
+/* スマホ用の微調整 */
+@media (max-width: 768px) {
+    .friend-guide-title { font-size: 1.25rem; }
+    .friend-guide-lead { font-size: 0.95rem; }
+    .friend-points { padding: 15px; }
+}
+
+/* 自習室キャンペーン全体の調整 */
+.campaign-section {
+    background-color: #fbfbfb;
+    padding: 60px 0;
+    border-bottom: 2px dashed #114e3a;
+}
+
+.campaign-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 左側：画像エリア */
+.campaign-media {
+    flex: 1;
+    max-width: 450px
+    width: 100%;
+    margin: 0 auto;
+}
+
+.ticket-img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    display: block;
+}
+
+/* 右側：案内テキストエリア */
+.campaign-details {
+    flex: 1;
+}
+
+.campaign-badge {
+    display: block;          /* 👈 block に変更 */
+    width: fit-content;      /* 👈 文字の長さに幅を合わせる */
+    margin: 0 auto 15px;     /* 👈 左右を auto にして中央寄せ */
+    background-color: #ffd83b;
+    color: #114e3a;
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    text-align: center;      /* 👈 文字を中央に */
+}
+
+.campaign-main-title {
+    font-size: 1.6rem;
+    color: #114e3a;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.campaign-lead {
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.campaign-lead strong {
+    color: #d9534f;
+    background: linear-gradient(transparent 60%, #fff3b3 60%);
+}
+
+/* 安心ポイント */
+.friend-points {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.point-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.point-icon { font-size: 1.2rem; }
+.point-item p { font-size: 0.85rem; color: #555; line-height: 1.5; margin: 0; }
+.point-item p strong { color: #114e3a; }
+
+/* 時間表示 */
+.campaign-time-subbox {
+    background: #fff;
+    border: 1px solid #114e3a;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.time-box-title {
+    display: inline-block;
+    font-weight: bold;
+    color: #114e3a;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.campaign-time-table { width: 100%; border-collapse: collapse; }
+.campaign-time-table th, .campaign-time-table td { padding: 6px 10px; font-size: 0.9rem; }
+.campaign-time-table th { font-weight: bold; color: #114e3a; text-align: left; width: 30%; border-right: 1px solid #eee; }
+.campaign-time-table td { font-weight: 600; color: #333; text-align: right; }
+.campaign-time-table tr:not(:last-child) { border-bottom: 1px solid #eee; }
+
+/* スマホ対応（縦並びにする） */
+@media (max-width: 800px) {
+    .campaign-wrapper {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .campaign-main-title { font-size: 1.4rem; }
+}
+
+/* タイトルエリア全体の調整 */
+.campaign-header-area {
+    text-align: center;
+    margin-bottom: 80px; /* タイトルとカードの間のすき間 */
+    padding: 0 20px;
+}
+
+/* 「自習室キャンペーン実施中！」の大タイトル */
+.campaign-main-title {
+    font-size: 2.2rem; /* 👈 文字を以前よりさらに大きく目立たせました */
+    color: #114e3a;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+/* 右側の「友達と一緒に〜」の小タイトル */
+.campaign-sub-title {
+    font-size: 1.4rem;
+    color: #114e3a;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* スマホ対応の微調整 */
+@media (max-width: 800px) {
+    .campaign-main-title { font-size: 1.8rem; }
+    .campaign-header-area { margin-bottom: 25px; }
+}
+
+/* タイトルエリア全体の調整 */
+.campaign-header-area {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
+/* 「自習室キャンペーン実施中！」の大タイトル */
+.campaign-main-title {
+    font-size: 2.2rem;
+    color: #114e3a;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 10px; /* 👇 下のバッジとのすき間 */
+}
+
+/* 黄色のバッジ */
+.campaign-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    background-color: #ffd83b;
+    color: #114e3a;
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    text-align: center;
+    margin-top: 6%;
+
+}
+
+/* 左側：画像エリア（写真が消えないように安定化） */
+.campaign-media {
+    flex: 1;
+    min-width: 280px; /* 👈 これ以上小さく潰れないようにガード */
+    max-width: 500px; /* 👈 パソコン画面で大きくなりすぎないちょうどいいサイズ */
+    width: 100%;
+    margin: 0 auto;
+}
+
+.ticket-img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    display: block;
+}
+
+/* スマホ対応 */
+@media (max-width: 800px) {
+    .campaign-main-title { font-size: 1.8rem; }
+    .campaign-header-area { margin-bottom: 25px; }
+}
