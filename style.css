@@ -837,3 +837,17 @@ body {
     .campaign-main-title { font-size: 1.8rem; }
     .campaign-header-area { margin-bottom: 25px; }
 }
+
+/* 合格実績を1行に2つずつ並べる設定（元のCSSの末尾に追加） */
+.result-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important; /* 👈 均等に1行に2つ並べます */
+    gap: 15px !important;                             /* 実績カード同士のすき間 */
+}
+
+/* スマホで見たときは見やすさ重視で1列に戻す設定 */
+@media (max-width: 600px) {
+    .result-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
