@@ -74,7 +74,7 @@ body {
     padding: 0 20px;
 }
 .hero-sub {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     color: #f4ce38db;
     font-weight: bold;
     letter-spacing: 0.2em;
@@ -232,7 +232,7 @@ body {
 .footer-copy { text-align: center; padding-top: 20px; font-size: 0.8rem; color: rgba(255,255,255,0.4); }
 
 @media (max-width: 768px) {
-    .hero-title { font-size: 2.6rem; }
+    .hero-title { font-size: 2.3rem; }
     .hero-catch { font-size: 1.2rem; }
     .footer-flex { flex-direction: column; gap: 20px; }
     .ins-body p { flex-wrap: wrap; } /* スマホ幅などの極端に狭い画面では崩れないよう回り込ませます */
@@ -474,7 +474,7 @@ body {
 }
 
 .campaign-main-title {
-    font-size: 2.2rem;
+    font-size: 2.0rem;
     color: #114e3a;
     font-weight: bold;
     margin-bottom: 15px;
@@ -685,7 +685,7 @@ body {
 }
 
 .campaign-main-title {
-    font-size: 1.6rem;
+    font-size: 2.0rem;
     color: #114e3a;
     font-weight: bold;
     margin-bottom: 12px;
@@ -750,7 +750,7 @@ body {
         flex-direction: column;
         gap: 30px;
     }
-    .campaign-main-title { font-size: 1.4rem; }
+    .campaign-main-title { font-size: 2.0rem; }
 }
 
 /* タイトルエリア全体の調整 */
@@ -762,7 +762,7 @@ body {
 
 /* 「自習室キャンペーン実施中！」の大タイトル */
 .campaign-main-title {
-    font-size: 2.2rem; /* 👈 文字を以前よりさらに大きく目立たせました */
+    font-size: 2.8rem; /* 👈 文字を以前よりさらに大きく目立たせました */
     color: #114e3a;
     font-weight: bold;
     margin-top: 10px;
@@ -779,7 +779,7 @@ body {
 
 /* スマホ対応の微調整 */
 @media (max-width: 800px) {
-    .campaign-main-title { font-size: 1.8rem; }
+    .campaign-main-title { font-size: 2.9rem; }
     .campaign-header-area { margin-bottom: 25px; }
 }
 
@@ -834,7 +834,7 @@ body {
 
 /* スマホ対応 */
 @media (max-width: 800px) {
-    .campaign-main-title { font-size: 1.8rem; }
+    .campaign-main-title { font-size: 2.2rem; }
     .campaign-header-area { margin-bottom: 25px; }
 }
 
