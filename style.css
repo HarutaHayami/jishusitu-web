@@ -34,7 +34,7 @@ body {
 .bg-light { background-color: #f4f3ee; }
 .section-title {
     text-align: center;
-    font-size: 2rem;
+    font-size: 1.7rem;
     color: #114e3a;
     margin-bottom: 20px;
     position: relative;
@@ -44,7 +44,7 @@ body {
     display: block;
     width: 50px;
     height: 3px;
-    background-color: #f8d446;
+    background-color: #e7c331;
     margin: 10px auto 0;
 }
 .section-lead-text {
@@ -75,7 +75,7 @@ body {
 }
 .hero-sub {
     font-size: 1.6rem;
-    color: #fad84edb;
+    color: #f4ce38db;
     font-weight: bold;
     letter-spacing: 0.2em;
     margin-bottom: 20px;
@@ -83,7 +83,7 @@ body {
 .hero-title { font-size: 4.5rem; font-weight: 700; margin-bottom: 25px; letter-spacing: 0.05em; }
 .hero-catch { font-size: 1.8rem; font-weight: 500; margin-bottom: 45px; opacity: 0.95; }
 .hero-address {
-    border: 2px solid #dbcc8fdb;
+    border: 2px solid #f4ce38db;
     padding: 14px 40px;
     border-radius: 50px;
     display: inline-block;
